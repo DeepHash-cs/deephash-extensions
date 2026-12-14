@@ -31,7 +31,7 @@ node --test openclaw-deephash/test/*.test.mjs vscode-deephash/test/*.test.mjs
 
 ## Release files
 
-The [OpenClaw 0.1.0 release](https://github.com/DeepHash-cs/deephash-extensions/releases/tag/openclaw-v0.1.0) pins the source for the direct download and npm package. The ClawHub build adds the tested OpenClaw version to `package.json`. The plugin code and skills are identical.
+The [OpenClaw 0.1.0 release](https://github.com/DeepHash-cs/deephash-extensions/releases/tag/openclaw-v0.1.0) pins the source for the direct download and npm package. The [ClawHub 0.1.0 build](https://github.com/DeepHash-cs/deephash-extensions/tree/f63af43bd9c4071a0e45b51dbaf0bdf4950845de) adds the tested OpenClaw version to `package.json`. The plugin code and skills are identical.
 
 To check the ClawHub package from the root of a clean checkout, run the tests above, then run the following commands.
 

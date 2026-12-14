@@ -52,6 +52,7 @@ test("the registry takes the listing: title and description within 100 character
 
 test("ClawHub can identify the supported plugin API and the OpenClaw build", () => {
   const { openclaw } = json(here, "package.json");
+  assert.equal(json(here, "openclaw.plugin.json").icon, undefined, "ClawHub flags unsupported manifest icons");
   assert.match(openclaw.compat?.pluginApi, /\S/);
   assert.match(openclaw.build?.openclawVersion, /^\d{4}\.\d{1,2}\.\d{1,2}(?:[-.][\w.-]+)?$/);
 });

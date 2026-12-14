@@ -3,7 +3,6 @@
   "name": "DeepHash iPhone Alerts & Answers",
   "description": "Your agent alerts your iPhone, asks you questions there and waits for your answer. Also voicemail (its text with DeepHash Pro), business lookup and memory.",
   "version": "0.1.0",
-  "icon": "phone",
   "skills": ["./skills"],
   "contracts": {
     "tools": [
