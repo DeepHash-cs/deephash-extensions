@@ -5,3 +5,7 @@ node_modules/
 .env*
 .npmrc
 *.log
+*.pem
+*.key
+*.hex
+.mcpregistry*

@@ -9,6 +9,18 @@ Receive questions and alerts on your iPhone. Answer in DeepHash so your agent ca
 
 Create a key in **DeepHash → You → AI → Agent keys**. Choose **Alerts and replies** for questions. Use **All tools** for business search, voicemail, skills, and memory. Voicemail text requires DeepHash Pro. Keep your key out of chats, screenshots, and issues.
 
+## Phone calls
+
+OpenClaw can flag a voicemail that asks for a callback and send you an alert. To return the call, open DeepHash and call the person yourself. Even an **All tools** key cannot dial, answer, transfer, or join a call. Replying to a question sends your answer to the agent.
+
+## Verify the download
+
+The SHA-256 checksum for `deephash-openclaw-0.1.0.tgz` is `77ad7492948fde62556f221b14e3ad5e0e025f11a217494fd5d805b09934fc4f`. To verify the file on macOS, run this command from the download folder.
+
+```sh
+shasum -a 256 deephash-openclaw-0.1.0.tgz
+```
+
 ## Test
 
 Use Node.js 20 or later. No DeepHash account is needed for these tests.
