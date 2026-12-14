@@ -3,13 +3,13 @@
   "name": "co.deephash/openclaw",
   "title": "DeepHash — iPhone Alerts & Answers",
   "description": "Agents alert your iPhone, ask you and wait for your answer. Voicemail, business lookup, memory.",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "websiteUrl": "https://deephash.co/openclaw/",
   "packages": [
     {
       "registryType": "npm",
       "identifier": "@deephash/openclaw",
-      "version": "0.1.0",
+      "version": "0.2.0",
       "transport": {
         "type": "stdio"
       },
@@ -17,7 +17,7 @@
         {
           "name": "DEEPHASH_API_KEY",
           "description": "Scoped DeepHash key (dhk_...) created in DeepHash iOS -> You -> AI -> Agent keys -> New key.",
-          "isRequired": true,
+          "isRequired": false,
           "isSecret": true
         },
         {
@@ -25,6 +25,12 @@
           "description": "Optional DeepHash API base URL override (default https://api.aiforce.net/api/v1).",
           "isRequired": false,
           "isSecret": false
+        },
+        {
+          "name": "DEEPHASH_CALL_KEY",
+          "description": "Separate prepaid calling key. Enables phone tools only.",
+          "isRequired": false,
+          "isSecret": true
         }
       ]
     }

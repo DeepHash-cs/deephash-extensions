@@ -8,6 +8,8 @@
 import { DeepHashClient, DEFAULT_API_BASE } from "./client.mjs";
 import { DEEPHASH_TOOLS, toolContent } from "./tools.mjs";
 
+import { CALL_TOOLS, callingClient } from "./calls.mjs";
+
 export { DeepHashClient, DEFAULT_API_BASE, DEEPHASH_TOOLS };
 
 /**
@@ -17,6 +19,7 @@ export { DeepHashClient, DEFAULT_API_BASE, DEEPHASH_TOOLS };
 function resolveConfig(api) {
   const cfg = api?.pluginConfig ?? api?.config?.plugins?.entries?.deephash?.config ?? {};
   return {
+    callingKey: cfg.callingKey || process.env.DEEPHASH_CALL_KEY || "",
     apiKey: cfg.apiKey || process.env.DEEPHASH_API_KEY || "",
     apiBase: cfg.apiBase || process.env.DEEPHASH_API_BASE || DEFAULT_API_BASE,
   };
@@ -32,7 +35,8 @@ export function register(api) {
     if (!cachedClient) {
       const cfg = resolveConfig(api);
       cachedClient = new DeepHashClient({
-        apiKey: cfg.apiKey,
+        callingKey: cfg.callingKey || process.env.DEEPHASH_CALL_KEY || "",
+    apiKey: cfg.apiKey,
         apiBase: cfg.apiBase,
         fetchImpl: api?.fetch,
       });
@@ -40,14 +44,17 @@ export function register(api) {
     return cachedClient;
   };
 
-  for (const tool of DEEPHASH_TOOLS) {
+  const { apiKey, callingKey, apiBase } = resolveConfig(api);
+  const enabled = callingKey ? (apiKey ? [...DEEPHASH_TOOLS, ...CALL_TOOLS] : CALL_TOOLS) : DEEPHASH_TOOLS;
+  for (const tool of enabled) {
     if (typeof api?.registerTool === "function") {
       api.registerTool({
         name: tool.name,
         description: tool.description,
         parameters: tool.inputSchema,
-        async execute(_toolCallId, params) {
-          const result = await tool.execute(getClient(), params ?? {}, { source: "openclaw" });
+        async execute(_toolCallId, params, signal) {
+          const client = CALL_TOOLS.includes(tool) ? callingClient(callingKey, apiBase, api?.fetch) : getClient();
+          const result = await tool.execute(client, params ?? {}, { source: "openclaw", signal });
           return { content: toolContent(result) };
         },
       });

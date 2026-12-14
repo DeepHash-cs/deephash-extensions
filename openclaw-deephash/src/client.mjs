@@ -9,7 +9,7 @@ import os from "node:os";
 import path from "node:path";
 
 export const DEFAULT_API_BASE = "https://api.aiforce.net/api/v1";
-export const USER_AGENT = "DeepHash-OpenClaw/0.1.0";
+export const USER_AGENT = "DeepHash-OpenClaw/0.2.0";
 
 const TOKEN_RE = /^dhk_(\d{5,20})_([0-9a-f]{48})$/;
 
@@ -154,7 +154,7 @@ export class DeepHashClient {
       Accept: "application/json",
       "User-Agent": USER_AGENT,
     };
-    const init = { method, headers };
+    const init = { method, headers, redirect: "error" };
     if (signal) init.signal = signal;
     if (body !== undefined) {
       headers["Content-Type"] = "application/json";

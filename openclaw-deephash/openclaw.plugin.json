@@ -1,9 +1,11 @@
 {
   "id": "deephash",
   "name": "DeepHash iPhone Alerts & Answers",
-  "description": "Your agent alerts your iPhone, asks you questions there and waits for your answer. Also voicemail (its text with DeepHash Pro), business lookup and memory.",
-  "version": "0.1.0",
-  "skills": ["./skills"],
+  "description": "iPhone alerts and replies, voicemail, business lookup and memory. Optional prepaid calls with a separate calling key.",
+  "version": "0.2.0",
+  "skills": [
+    "./skills"
+  ],
   "contracts": {
     "tools": [
       "deephash_lookup_business",
@@ -13,7 +15,10 @@
       "deephash_list_skills",
       "deephash_import_skill",
       "deephash_push_alert",
-      "deephash_ask_user"
+      "deephash_ask_user",
+      "deephash_call_me",
+      "deephash_connect_me",
+      "deephash_call_status"
     ]
   },
   "toolMetadata": {
@@ -25,12 +30,25 @@
     },
     "deephash_ask_user": {
       "loading": "always"
+    },
+    "deephash_call_me": {
+      "loading": "always"
+    },
+    "deephash_connect_me": {
+      "loading": "always"
+    },
+    "deephash_call_status": {
+      "loading": "always"
     }
   },
   "uiHints": {
     "apiKey": {
       "label": "DeepHash key",
       "placeholder": "dhk_...",
+      "sensitive": true
+    },
+    "callingKey": {
+      "label": "DeepHash calling key",
       "sensitive": true
     }
   },
@@ -46,6 +64,10 @@
         "type": "string",
         "default": "https://api.aiforce.net/api/v1",
         "description": "DeepHash API base URL."
+      },
+      "callingKey": {
+        "type": "string",
+        "description": "Optional prepaid calling key from the DeepHash calling page."
       }
     }
   }

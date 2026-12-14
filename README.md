@@ -1,24 +1,26 @@
 # DeepHash extensions
 
-Receive questions and alerts on your iPhone. Answer in DeepHash so your agent can continue its work.
+Ask OpenClaw to call your mobile, or answer questions in the DeepHash iPhone app.
 
-[30-second demo and setup](https://deephash.co/openclaw/) · [Download the OpenClaw plugin](https://deephash.co/openclaw/deephash-openclaw-0.1.0.tgz)
+[30-second demo and setup](https://deephash.co/openclaw/) · [Download the OpenClaw plugin](https://deephash.co/openclaw/deephash-openclaw-0.2.0.tgz)
 
 - [OpenClaw plugin and MCP server](openclaw-deephash/) with five starter skills, an iPhone alert command, and a stdio server.
 - [VS Code extension](vscode-deephash/) for Copilot. It starts the MCP server from npm and requires the published `@deephash/openclaw` package.
 
-Create a key in **DeepHash → You → AI → Agent keys**. Choose **Alerts and replies** for questions. Use **All tools** for business search, voicemail, skills, and memory. Voicemail text requires DeepHash Pro. Keep your key out of chats, screenshots, and issues.
+For iPhone tools, create a key in **DeepHash → You → AI → Agent keys**. Choose **Alerts and replies** for questions. Use **All tools** for business search, voicemail, skills, and memory. Voicemail text requires DeepHash Pro. Keep your key out of chats, screenshots, and issues.
 
-## Phone calls
+## Prepaid calling preview
 
-OpenClaw can flag a voicemail that asks for a callback and send you an alert. To return the call, open DeepHash and call the person yourself. Even an **All tools** key cannot dial, answer, transfer, or join a call. Replying to a question sends your answer to the agent.
+[Set up calls in your browser](https://deephash.co/openclaw/#calling) with the 0.2.0 direct download. Create a separate 30-day calling key and use the hidden prompt on your computer. Your regular iPhone key cannot request calls.
+
+Type “Call me when the build finishes” in your usual OpenClaw chat. Press 1 to hear the alert. To reach someone else, type “Connect me to” followed by the full number starting with +1. Approve the number using the review link, then answer your phone and press 1. [See rates and limits](openclaw-deephash/#optional-prepaid-calling-preview).
 
 ## Verify the download
 
-The SHA-256 checksum for `deephash-openclaw-0.1.0.tgz` is `77ad7492948fde62556f221b14e3ad5e0e025f11a217494fd5d805b09934fc4f`. To verify the file on macOS, run this command from the download folder.
+The SHA-256 checksum for `deephash-openclaw-0.2.0.tgz` is `e103666b91ba89ece3cfe8ec0fe2bd3e739b53834b058a2af50fdb2e350a6007`. To verify the file on macOS, run this command from the download folder.
 
 ```sh
-shasum -a 256 deephash-openclaw-0.1.0.tgz
+shasum -a 256 deephash-openclaw-0.2.0.tgz
 ```
 
 ## Test
@@ -31,7 +33,7 @@ node --test openclaw-deephash/test/*.test.mjs vscode-deephash/test/*.test.mjs
 
 ## Release files
 
-The [OpenClaw 0.1.0 release](https://github.com/DeepHash-cs/deephash-extensions/releases/tag/openclaw-v0.1.0) pins the source for the direct download and npm package. The [ClawHub 0.1.0 build](https://github.com/DeepHash-cs/deephash-extensions/tree/f63af43bd9c4071a0e45b51dbaf0bdf4950845de) adds the tested OpenClaw version to `package.json`. The plugin code and skills are identical.
+The [OpenClaw 0.1.0 release](https://github.com/DeepHash-cs/deephash-extensions/releases/tag/openclaw-v0.1.0) pins the earlier iPhone-only download and npm package. The [ClawHub 0.1.0 build](https://github.com/DeepHash-cs/deephash-extensions/tree/f63af43bd9c4071a0e45b51dbaf0bdf4950845de) adds the tested OpenClaw version to `package.json`. The plugin code and skills are identical.
 
 To check the ClawHub package from the root of a clean checkout, run the tests above, then run the following commands.
 

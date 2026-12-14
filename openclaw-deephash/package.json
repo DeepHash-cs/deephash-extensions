@@ -1,7 +1,7 @@
 {
   "name": "@deephash/openclaw",
   "mcpName": "co.deephash/openclaw",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "description": "Your AI agent alerts your iPhone, asks you questions there and waits for your answer. Also voicemail (its text with DeepHash Pro), business lookup and memory, through the DeepHash app. OpenClaw plugin and MCP server.",
   "license": "MIT",
   "type": "module",

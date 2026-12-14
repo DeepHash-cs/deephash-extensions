@@ -5,13 +5,15 @@
  * invoke all DeepHash phone, directory, memory, skill, and iPhone alert tools.
  *
  * Env:
- *   DEEPHASH_API_KEY   Required scoped key (`dhk_<vid>_<48hex>`) from DeepHash iOS.
+ *   DEEPHASH_API_KEY   Scoped key (`dhk_<vid>_<48hex>`) from DeepHash iOS.
+ *   DEEPHASH_CALL_KEY  Optional separate calling key from the DeepHash calling page.
  *   DEEPHASH_API_BASE  Optional override (default https://api.aiforce.net/api/v1).
  */
 
 import readline from "node:readline";
 import { DeepHashClient } from "../src/client.mjs";
-import { DEEPHASH_TOOLS, TOOL_BY_NAME, sourceForMcpClient, toolContent } from "../src/tools.mjs";
+import { DEEPHASH_TOOLS, sourceForMcpClient, toolContent } from "../src/tools.mjs";
+import { CALL_TOOLS, callingClient } from "../src/calls.mjs";
 import { isMainModule } from "../src/is-main.mjs";
 
 const PROTOCOL_VERSION = "2024-11-05";
@@ -34,6 +36,8 @@ export async function handleMcpRequest(msg, clientFactory = () => new DeepHashCl
     return null;
   }
   const { id, method, params } = msg;
+  const callingKey = process.env.DEEPHASH_CALL_KEY;
+  const enabled = callingKey ? (process.env.DEEPHASH_API_KEY ? [...DEEPHASH_TOOLS,...CALL_TOOLS] : CALL_TOOLS) : DEEPHASH_TOOLS;
   session.running ??= new Map();
 
   // JSON-RPC notifications have no id and expect no response. The client cancelling a call stops it (a question stops waiting).
@@ -53,7 +57,7 @@ export async function handleMcpRequest(msg, clientFactory = () => new DeepHashCl
         result: {
           protocolVersion: PROTOCOL_VERSION,
           capabilities: { tools: {} },
-          serverInfo: { name: "@deephash/openclaw", version: "0.1.0" },
+          serverInfo: { name: "@deephash/openclaw", version: "0.2.0" },
         },
       };
     }
@@ -67,7 +71,7 @@ export async function handleMcpRequest(msg, clientFactory = () => new DeepHashCl
         jsonrpc: "2.0",
         id,
         result: {
-          tools: DEEPHASH_TOOLS.map(({ name, description, inputSchema }) => ({
+          tools: enabled.map(({ name, description, inputSchema }) => ({
             name,
             description,
             inputSchema,
@@ -78,7 +82,7 @@ export async function handleMcpRequest(msg, clientFactory = () => new DeepHashCl
 
     if (method === "tools/call") {
       const name = String(params?.name || "");
-      const tool = TOOL_BY_NAME.get(name);
+      const tool = enabled.find(t => t.name === name);
       if (!tool) {
         return {
           jsonrpc: "2.0",
@@ -89,7 +93,7 @@ export async function handleMcpRequest(msg, clientFactory = () => new DeepHashCl
           },
         };
       }
-      const client = clientFactory();
+      const client = CALL_TOOLS.includes(tool) ? callingClient(callingKey) : clientFactory();
       const stop = new AbortController();
       session.running.set(id, stop);
       const token = params?._meta?.progressToken;
