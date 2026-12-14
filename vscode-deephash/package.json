@@ -1,0 +1,67 @@
+{
+  "name": "deephash-agent-phone",
+  "displayName": "DeepHash — iPhone Alerts & Answers for AI Agents",
+  "description": "Copilot and other AI agents alert your iPhone, ask you questions there and wait for your answer. Also voicemail (its text with DeepHash Pro), business lookup and memory.",
+  "version": "0.1.0",
+  "publisher": "deephash",
+  "license": "MIT",
+  "homepage": "https://deephash.co/openclaw/",
+  "engines": {
+    "vscode": "^1.99.0"
+  },
+  "categories": [
+    "AI",
+    "Other"
+  ],
+  "keywords": [
+    "mcp",
+    "ai",
+    "agent",
+    "iphone",
+    "notifications",
+    "phone",
+    "voicemail",
+    "openclaw",
+    "deephash"
+  ],
+  "main": "./extension.js",
+  "activationEvents": [
+    "onStartupFinished"
+  ],
+  "contributes": {
+    "mcpServerDefinitionProviders": [
+      {
+        "id": "deephash.mcp",
+        "label": "DeepHash iPhone Alerts & Answers"
+      }
+    ],
+    "commands": [
+      {
+        "command": "deephash.connectKey",
+        "title": "DeepHash: Connect Key"
+      },
+      {
+        "command": "deephash.sendAlert",
+        "title": "DeepHash: Send iPhone Alert"
+      },
+      {
+        "command": "deephash.disconnectKey",
+        "title": "DeepHash: Disconnect Key"
+      }
+    ],
+    "configuration": {
+      "title": "DeepHash",
+      "properties": {
+        "deephash.apiBase": {
+          "type": "string",
+          "default": "https://api.aiforce.net/api/v1",
+          "description": "DeepHash API base URL."
+        }
+      }
+    }
+  },
+  "scripts": {
+    "test": "node --test test/*.test.mjs",
+    "package": "npx @vscode/vsce package"
+  }
+}

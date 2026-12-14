@@ -1,0 +1,32 @@
+{
+  "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
+  "name": "co.deephash/openclaw",
+  "title": "DeepHash — iPhone Alerts & Answers",
+  "description": "Agents alert your iPhone, ask you and wait for your answer. Voicemail, business lookup, memory.",
+  "version": "0.1.0",
+  "websiteUrl": "https://deephash.co/openclaw/",
+  "packages": [
+    {
+      "registryType": "npm",
+      "identifier": "@deephash/openclaw",
+      "version": "0.1.0",
+      "transport": {
+        "type": "stdio"
+      },
+      "environmentVariables": [
+        {
+          "name": "DEEPHASH_API_KEY",
+          "description": "Scoped DeepHash key (dhk_...) created in DeepHash iOS -> You -> AI -> Agent keys -> New key.",
+          "isRequired": true,
+          "isSecret": true
+        },
+        {
+          "name": "DEEPHASH_API_BASE",
+          "description": "Optional DeepHash API base URL override (default https://api.aiforce.net/api/v1).",
+          "isRequired": false,
+          "isSecret": false
+        }
+      ]
+    }
+  ]
+}

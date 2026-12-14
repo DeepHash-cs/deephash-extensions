@@ -1,0 +1,20 @@
+# DeepHash extensions
+
+Receive questions and alerts on your iPhone. Answer in DeepHash so your agent can continue its work.
+
+[30-second demo and setup](https://deephash.co/openclaw/) · [Download the OpenClaw plugin](https://deephash.co/openclaw/deephash-openclaw-0.1.0.tgz)
+
+- [OpenClaw plugin and MCP server](openclaw-deephash/) with five starter skills, an iPhone alert command, and a stdio server.
+- [VS Code extension](vscode-deephash/) for Copilot. It starts the MCP server from npm and requires the published `@deephash/openclaw` package.
+
+Create a key in **DeepHash → You → AI → Agent keys**. Choose **Alerts and replies** for questions. Use **All tools** for business search, voicemail, skills, and memory. Voicemail text requires DeepHash Pro. Keep your key out of chats, screenshots, and issues.
+
+## Test
+
+Use Node.js 20 or later. No DeepHash account is needed for these tests.
+
+```sh
+node --test openclaw-deephash/test/*.test.mjs vscode-deephash/test/*.test.mjs
+```
+
+Both extensions use the MIT license.

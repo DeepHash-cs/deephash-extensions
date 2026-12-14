@@ -1,0 +1,53 @@
+{
+  "id": "deephash",
+  "name": "DeepHash iPhone Alerts & Answers",
+  "description": "Your agent alerts your iPhone, asks you questions there and waits for your answer. Also voicemail (its text with DeepHash Pro), business lookup and memory.",
+  "version": "0.1.0",
+  "icon": "phone",
+  "skills": ["./skills"],
+  "contracts": {
+    "tools": [
+      "deephash_lookup_business",
+      "deephash_list_voicemails",
+      "deephash_memory_read",
+      "deephash_memory_save",
+      "deephash_list_skills",
+      "deephash_import_skill",
+      "deephash_push_alert",
+      "deephash_ask_user"
+    ]
+  },
+  "toolMetadata": {
+    "deephash_list_voicemails": {
+      "loading": "always"
+    },
+    "deephash_push_alert": {
+      "loading": "always"
+    },
+    "deephash_ask_user": {
+      "loading": "always"
+    }
+  },
+  "uiHints": {
+    "apiKey": {
+      "label": "DeepHash key",
+      "placeholder": "dhk_...",
+      "sensitive": true
+    }
+  },
+  "configSchema": {
+    "type": "object",
+    "additionalProperties": false,
+    "properties": {
+      "apiKey": {
+        "type": "string",
+        "description": "Scoped DeepHash agent key (dhk_...) generated in DeepHash iOS -> You -> AI -> Agent keys."
+      },
+      "apiBase": {
+        "type": "string",
+        "default": "https://api.aiforce.net/api/v1",
+        "description": "DeepHash API base URL."
+      }
+    }
+  }
+}
