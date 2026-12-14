@@ -52,6 +52,9 @@
     "compat": {
       "pluginApi": ">=2026.3.24",
       "minGatewayVersion": "2026.3.24"
+    },
+    "build": {
+      "openclawVersion": "2026.12.10"
     }
   },
   "homepage": "https://deephash.co/openclaw/"

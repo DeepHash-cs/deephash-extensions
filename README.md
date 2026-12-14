@@ -29,4 +29,17 @@ Use Node.js 20 or later. No DeepHash account is needed for these tests.
 node --test openclaw-deephash/test/*.test.mjs vscode-deephash/test/*.test.mjs
 ```
 
+## Release files
+
+The [OpenClaw 0.1.0 release](https://github.com/DeepHash-cs/deephash-extensions/releases/tag/openclaw-v0.1.0) pins the source for the direct download and npm package. The ClawHub build adds the tested OpenClaw version to `package.json`. The plugin code and skills are identical.
+
+To check the ClawHub package from the root of a clean checkout, run the tests above, then run the following commands.
+
+```sh
+archive=$(cd openclaw-deephash && npm pack --ignore-scripts --silent --pack-destination ..)
+clawhub package publish "./$archive" --family code-plugin --dry-run \
+  --source-repo DeepHash-cs/deephash-extensions --source-path openclaw-deephash \
+  --source-commit "$(git rev-parse HEAD)"
+```
+
 Both extensions use the MIT license.

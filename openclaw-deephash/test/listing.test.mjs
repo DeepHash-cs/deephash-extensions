@@ -50,6 +50,12 @@ test("the registry takes the listing: title and description within 100 character
   assert.equal(server.packages[0].identifier, npm.name);
 });
 
+test("ClawHub can identify the supported plugin API and the OpenClaw build", () => {
+  const { openclaw } = json(here, "package.json");
+  assert.match(openclaw.compat?.pluginApi, /\S/);
+  assert.match(openclaw.build?.openclawVersion, /^\d{4}\.\d{1,2}\.\d{1,2}(?:[-.][\w.-]+)?$/);
+});
+
 // 12-12, the first run in a real OpenClaw (2026.12.10): it refused every tool ("plugin must declare contracts.tools before registering
 // agent tools"), and a key required by the schema left the plugin switched off after our own setup command (package 380).
 test("OpenClaw loads every tool, and the plugin is on after the app's setup command", () => {
