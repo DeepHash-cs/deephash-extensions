@@ -40,6 +40,19 @@ test("calling is opt-in, separate from standard tools and only uses the dedicate
   }
 });
 
+test("dial passes the number as given and returns the full number from DeepHash for review", async ()=>{
+  for (const input of ["415 555 0142","4155550142","(415) 555-0142","1-415-555-0142","+1 415 555 0142","613.555.0142"]) {
+    const full = input.startsWith("613") ? "+16135550142" : destination;
+    const t = tools({callingKey},async (url,init)=>{
+      assert.deepEqual(JSON.parse(init.body),{mode:"connect_me",request_id,destination:input});
+      return new Response(JSON.stringify({id,status:"pending",destination:full}));
+    });
+    const result = await t.get("deephash_connect_me").execute("1",{request_id,destination:input});
+    assert.ok(result.content[0].text.includes(full));
+    assert.ok(result.content[0].text.includes(apiBase+"/openclaw/calls"));
+  }
+});
+
 test("invalid call fields never reach the network", async ()=>{
   assert.throws(()=>callingClient("",apiBase));
   assert.throws(()=>callingClient(callingKey,"http://test.invalid"));
@@ -49,7 +62,11 @@ test("invalid call fields never reach the network", async ()=>{
     {request_id,message:"hi",destination},{request_id,message:"ok",approve:true}]) {
     await assert.rejects(t.get("deephash_call_me").execute("1",args));
   }
-  await assert.rejects(t.get("deephash_connect_me").execute("2",{request_id,destination:"911"}));
+  for (const input of ["911","555 0142","+4155550142","+44 20 7946 0142","++14155550142","(415 555-0142",
+    "415-555-0142 x7","4155550142\n","415 555 0142;1",4155550142,null]) {
+    await assert.rejects(t.get("deephash_connect_me").execute("2",{request_id,destination:input}),/Invalid destination/);
+  }
+  await assert.rejects(t.get("deephash_connect_me").execute("2",{request_id,destination,region:"US"}),/Unexpected call parameter/);
   await assert.rejects(t.get("deephash_call_status").execute("3",{id:"../tokens"}));
   assert.equal(requests,0);
 });
@@ -73,4 +90,38 @@ test("MCP with only the calling key exposes just request and status tools", asyn
   assert.match((await handleMcpRequest(req)).result.content[0].text,/delivered/);
   delete process.env.DEEPHASH_CALL_KEY;
   assert.equal((await handleMcpRequest(req)).result.isError,true);
+});
+
+test("named, relative and weekly calls request owner review without granting contact management", async ()=>{
+  const sent = [];
+  const dial = tools({callingKey},async (url,init)=>{
+    sent.push(JSON.parse(init.body));
+    return new Response(JSON.stringify({id,status:"pending",contact:"Maya",destination:null}));
+  }).get("deephash_connect_me");
+  const weekly = {contact:"Maya",scheduled_at:"2027-03-07T15:00:00-08:00",time_zone:"America/Los_Angeles",repeat:"weekly"};
+  for(const args of [weekly,{contact:"2",delay_minutes:20},{contact:"妈妈"},{destination,delay_minutes:30}]) {
+    const reply=await dial.execute("1",{request_id,...args});
+    assert.deepEqual(sent.at(-1),{mode:"connect_me",request_id,...args});
+    assert.match(reply.content[0].text,/review link/);
+  }
+  for(const args of [{}, {...weekly,destination},{contact:"911"},{contact:"a\nb"},{contact:"1"},
+    {destination,delay_minutes:0},{destination,delay_minutes:1.5},{...weekly,delay_minutes:10},
+    {destination,scheduled_at:"2027-03-07T15:00:00"},{destination,repeat:"weekly",delay_minutes:5},
+    {...weekly,repeat:"monthly"},{destination,time_zone:"UTC"},{destination,approve:true}]) {
+    await assert.rejects(dial.execute("1",{request_id,...args}));
+  }
+  assert.equal(sent.length,4);
+});
+
+test("a missing shortcut or invalid time never falls back to another call", async ()=>{
+  for (const [error,hint] of [["contact_not_found",/Speed dial/],["invalid_schedule",/Do not dial immediately/],
+    ["key_expires_before_call",/expires before/]]) {
+    let attempts=0;
+    const tool=tools({callingKey},async ()=>{
+      attempts++;
+      return new Response(JSON.stringify({error}),{status:422});
+    }).get("deephash_connect_me");
+    await assert.rejects(tool.execute("1",{request_id,contact:"Maya",delay_minutes:15}),hint);
+    assert.equal(attempts,1);
+  }
 });

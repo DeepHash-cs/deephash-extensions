@@ -1,8 +1,8 @@
 # DeepHash extensions
 
-Ask OpenClaw to call your mobile, or answer questions in the DeepHash iPhone app.
+Ask OpenClaw to ring your mobile. Chat, file sharing and call review on iPhone require access to the upcoming DeepHash preview. [See the chat setup guide](https://deephash.co/openclaw/#chat).
 
-[30-second demo and setup](https://deephash.co/openclaw/) · [Download the OpenClaw plugin](https://deephash.co/openclaw/deephash-openclaw-0.2.0.tgz)
+[30-second demo and setup](https://deephash.co/openclaw/) · [Download the OpenClaw plugin](https://deephash.co/openclaw/deephash-openclaw-0.3.0.tgz)
 
 - [OpenClaw plugin and MCP server](openclaw-deephash/) with five starter skills, an iPhone alert command, and a stdio server.
 - [VS Code extension](vscode-deephash/) for Copilot. It starts the MCP server from npm and requires the published `@deephash/openclaw` package.
@@ -11,16 +11,18 @@ For iPhone tools, create a key in **DeepHash → You → AI → Agent keys**. Ch
 
 ## Prepaid calling preview
 
-[Set up calls in your browser](https://deephash.co/openclaw/#calling) with the 0.2.0 direct download. Create a separate 30-day calling key and use the hidden prompt on your computer. Your regular iPhone key cannot request calls.
+[Set up calls in your browser](https://deephash.co/openclaw/#calling). Create a separate 30-day calling key and use the hidden prompt on your computer. Chat keys cannot request calls. A calling key allows paid alerts to your phone without another approval.
 
-Type “Call me when the build finishes” in your usual OpenClaw chat. Press 1 to hear the alert. To reach someone else, type “Connect me to” followed by the full number starting with +1. Approve the number using the review link, then answer your phone and press 1. [See rates and limits](openclaw-deephash/#optional-prepaid-calling-preview).
+Type “Call me when the build finishes” in your usual OpenClaw chat. Press 1 to hear the alert. To reach someone else, type “Dial +1 415 555 0142 for me” using their full number, including +1. Approve the number using the review link, then answer your phone and press 1. [See rates and limits](openclaw-deephash/#optional-prepaid-calling-preview).
+
+Speed dial and scheduled calls require plugin 0.3.0 and a server with these previews enabled. Once available, save a name under **Speed dial** on the calling page. Try “Call Maya tomorrow at 3 PM” or “Call Maya every Sunday at 6 PM.” Review the number, dates, time zone and total before approving. Cancel future calls on the same page. Repeats end with the calling key.
 
 ## Verify the download
 
-The SHA-256 checksum for `deephash-openclaw-0.2.0.tgz` is `e103666b91ba89ece3cfe8ec0fe2bd3e739b53834b058a2af50fdb2e350a6007`. To verify the file on macOS, run this command from the download folder.
+The SHA-256 checksum for `deephash-openclaw-0.3.0.tgz` is `8b5d261f146179a8a6d994e645742d0735b664097a5a855737bd218ee9b3df6c`. To verify the file on macOS, run this command from the download folder.
 
 ```sh
-shasum -a 256 deephash-openclaw-0.2.0.tgz
+shasum -a 256 deephash-openclaw-0.3.0.tgz
 ```
 
 ## Test

@@ -1,8 +1,8 @@
 {
   "name": "@deephash/openclaw",
   "mcpName": "co.deephash/openclaw",
-  "version": "0.2.0",
-  "description": "Your AI agent alerts your iPhone, asks you questions there and waits for your answer. Also voicemail (its text with DeepHash Pro), business lookup and memory, through the DeepHash app. OpenClaw plugin and MCP server.",
+  "version": "0.3.0",
+  "description": "Chat with OpenClaw in DeepHash. Send files, receive iPhone alerts, and review calls. Optional voicemail, directory and memory tools.",
   "license": "MIT",
   "type": "module",
   "main": "./src/index.mjs",
@@ -50,11 +50,16 @@
       "./src/index.mjs"
     ],
     "compat": {
-      "pluginApi": ">=2026.3.24",
-      "minGatewayVersion": "2026.3.24"
+      "pluginApi": ">=2026.12.10",
+      "minGatewayVersion": "2026.12.10"
     },
     "build": {
       "openclawVersion": "2026.12.10"
+    },
+    "channel": {
+      "id": "deephash",
+      "label": "DeepHash",
+      "blurb": "Chat with OpenClaw in DeepHash on iPhone."
     }
   },
   "homepage": "https://deephash.co/openclaw/"

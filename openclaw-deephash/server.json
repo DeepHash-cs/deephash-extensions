@@ -3,13 +3,13 @@
   "name": "co.deephash/openclaw",
   "title": "DeepHash — iPhone Alerts & Answers",
   "description": "Agents alert your iPhone, ask you and wait for your answer. Voicemail, business lookup, memory.",
-  "version": "0.2.0",
+  "version": "0.3.0",
   "websiteUrl": "https://deephash.co/openclaw/",
   "packages": [
     {
       "registryType": "npm",
       "identifier": "@deephash/openclaw",
-      "version": "0.2.0",
+      "version": "0.3.0",
       "transport": {
         "type": "stdio"
       },

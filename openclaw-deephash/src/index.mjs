@@ -8,6 +8,7 @@
 import { DeepHashClient, DEFAULT_API_BASE } from "./client.mjs";
 import { DEEPHASH_TOOLS, toolContent } from "./tools.mjs";
 
+import { createChannel } from "./channel.mjs";
 import { CALL_TOOLS, callingClient } from "./calls.mjs";
 
 export { DeepHashClient, DEFAULT_API_BASE, DEEPHASH_TOOLS };
@@ -35,8 +36,7 @@ export function register(api) {
     if (!cachedClient) {
       const cfg = resolveConfig(api);
       cachedClient = new DeepHashClient({
-        callingKey: cfg.callingKey || process.env.DEEPHASH_CALL_KEY || "",
-    apiKey: cfg.apiKey,
+        apiKey: cfg.apiKey,
         apiBase: cfg.apiBase,
         fetchImpl: api?.fetch,
       });
@@ -45,7 +45,14 @@ export function register(api) {
   };
 
   const { apiKey, callingKey, apiBase } = resolveConfig(api);
-  const enabled = callingKey ? (apiKey ? [...DEEPHASH_TOOLS, ...CALL_TOOLS] : CALL_TOOLS) : DEEPHASH_TOOLS;
+  if (typeof api?.registerChannel === "function") {
+    api.registerChannel({ plugin: createChannel({ cfg: api.config, apiKey, callingKey, apiBase, fetchImpl: api.fetch, runtime: api.runtime }) });
+  }
+  const hasChat = api?.config?.channels?.deephash?.token || process.env.DEEPHASH_CHANNEL_KEY;
+  const enabled = [
+    ...(apiKey || (!hasChat && !callingKey) ? DEEPHASH_TOOLS : []),
+    ...(callingKey ? CALL_TOOLS : []),
+  ];
   for (const tool of enabled) {
     if (typeof api?.registerTool === "function") {
       api.registerTool({
@@ -64,6 +71,6 @@ export function register(api) {
 
 export default {
   id: "deephash",
-  name: "DeepHash iPhone Alerts & Answers",
+  name: "DeepHash",
   register,
 };

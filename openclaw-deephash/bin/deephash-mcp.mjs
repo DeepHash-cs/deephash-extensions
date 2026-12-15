@@ -57,7 +57,7 @@ export async function handleMcpRequest(msg, clientFactory = () => new DeepHashCl
         result: {
           protocolVersion: PROTOCOL_VERSION,
           capabilities: { tools: {} },
-          serverInfo: { name: "@deephash/openclaw", version: "0.2.0" },
+          serverInfo: { name: "@deephash/openclaw", version: "0.3.0" },
         },
       };
     }

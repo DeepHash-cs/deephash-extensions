@@ -115,7 +115,7 @@ test("OpenClaw register() exposes all 8 tools and executes against DeepHash API"
     assert.equal(alertCall.body.source, "openclaw");
 
     // Verify User-Agent (Cloudflare BIC safe) and Authorization header
-    assert.equal(stub.seen[0].ua, "DeepHash-OpenClaw/0.2.0");
+    assert.equal(stub.seen[0].ua, "DeepHash-OpenClaw/0.3.0");
     assert.equal(stub.seen[0].auth, `Bearer ${VALID_KEY}`);
   } finally {
     await stub.close();

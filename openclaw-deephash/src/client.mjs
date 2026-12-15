@@ -9,7 +9,7 @@ import os from "node:os";
 import path from "node:path";
 
 export const DEFAULT_API_BASE = "https://api.aiforce.net/api/v1";
-export const USER_AGENT = "DeepHash-OpenClaw/0.2.0";
+export const USER_AGENT = "DeepHash-OpenClaw/0.3.0";
 
 const TOKEN_RE = /^dhk_(\d{5,20})_([0-9a-f]{48})$/;
 
@@ -27,6 +27,15 @@ export function validateApiKey(rawKey) {
 export function errorHint(code, data = {}) {
   if (code === "insufficient_agent_scope") {
     return " (this key can't use this tool: in DeepHash, make a key with All tools)";
+  }
+  if (code === "contact_not_found" || code === "contact_changed") {
+    return " (ask the owner to check Speed dial on the DeepHash calling page or enable Use with OpenClaw in the app. Never guess another name or number.)";
+  }
+  if (code === "invalid_schedule") {
+    return " (ask the owner to confirm the future date, local time and time zone. Do not dial immediately.)";
+  }
+  if (code === "key_expires_before_call") {
+    return " (the calling key expires before this call. The owner can create a new calling key on the DeepHash calling page.)";
   }
   if (code === "too_many_alerts") {
     const seconds = Number(data?.retry_after || 0);

@@ -1,8 +1,8 @@
 {
   "id": "deephash",
-  "name": "DeepHash iPhone Alerts & Answers",
-  "description": "iPhone alerts and replies, voicemail, business lookup and memory. Optional prepaid calls with a separate calling key.",
-  "version": "0.2.0",
+  "name": "DeepHash",
+  "description": "Chat with OpenClaw in DeepHash. Send files, receive iPhone alerts, and review calls. Optional voicemail, directory and memory tools.",
+  "version": "0.3.0",
   "skills": [
     "./skills"
   ],
@@ -68,6 +68,31 @@
       "callingKey": {
         "type": "string",
         "description": "Optional prepaid calling key from the DeepHash calling page."
+      }
+    }
+  },
+  "channels": [
+    "deephash"
+  ],
+  "channelConfigs": {
+    "deephash": {
+      "schema": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "enabled": {
+            "type": "boolean"
+          },
+          "token": {
+            "type": "string"
+          }
+        }
+      },
+      "uiHints": {
+        "token": {
+          "label": "DeepHash chat key",
+          "sensitive": true
+        }
       }
     }
   }
